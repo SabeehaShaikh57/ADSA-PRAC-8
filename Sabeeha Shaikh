@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+// Function to find the LCS of two strings
+void LCS(char X[], char Y[]) {
+    int m = strlen(X);
+    int n = strlen(Y);
+
+    int dp[MAX][MAX];   // DP table
+    int i, j;
+
+    // Initialize DP table
+    for (i = 0; i <= m; i++) {
+        for (j = 0; j <= n; j++) {
+            if (i == 0 || j == 0)
+                dp[i][j] = 0;
+            else if (X[i-1] == Y[j-1])
+                dp[i][j] = dp[i-1][j-1] + 1;
+            else
+                dp[i][j] = (dp[i-1][j] > dp[i][j-1]) ? dp[i-1][j] : dp[i][j-1];
+        }
+    }
+
+    // Length of LCS
+    int length = dp[m][n];
+    printf("\nLength of LCS: %d\n", length);
+
+    // Recover the LCS string
+    char lcs[MAX];
+    lcs[length] = '\0';   // Null terminate
+
+    i = m; j = n;
+    while (i > 0 && j > 0) {
+        if (X[i-1] == Y[j-1]) {
+            lcs[length-1] = X[i-1];
+            i--; j--; length--;
+        }
+        else if (dp[i-1][j] > dp[i][j-1])
+            i--;
+        else
+            j--;
+    }
+
+    printf("LCS: %s\n", lcs);
+}
+
+int main() {
+    char str1[MAX], str2[MAX];
+
+    printf("Enter first string: ");
+    scanf("%s", str1);
+
+    printf("Enter second string: ");
+    scanf("%s", str2);
+
+    LCS(str1, str2);
+
+    return 0;
+}
